@@ -11,6 +11,8 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
+import com.ayub.khosa.googlemaptestapplication.screens.MapScreen
+import com.ayub.khosa.googlemaptestapplication.screens.MapViewModel
 import com.ayub.khosa.googlemaptestapplication.ui.theme.GoogleMapTestApplicationTheme
 
 class MainActivity : ComponentActivity() {
@@ -19,11 +21,15 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             GoogleMapTestApplicationTheme {
+
+//                AIzaSyC6PyMmJ42TyQSBCLYksdxysrtWs73nENE
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    Greeting(
-                        name = "Android",
-                        modifier = Modifier.padding(innerPadding)
-                    )
+//                    Greeting(
+//                        name = "Android",
+//                        modifier = Modifier.padding(innerPadding)
+//                    )
+                    val viewmodel = MapViewModel()
+                    MapScreen(viewmodel ,modifier = Modifier.padding(innerPadding))
                 }
             }
         }
