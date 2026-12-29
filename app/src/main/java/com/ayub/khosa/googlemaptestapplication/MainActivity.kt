@@ -1,5 +1,6 @@
 package com.ayub.khosa.googlemaptestapplication
 
+import android.Manifest
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -13,6 +14,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import com.ayub.khosa.googlemaptestapplication.screens.MapScreen
 import com.ayub.khosa.googlemaptestapplication.screens.MapViewModel
+import com.ayub.khosa.googlemaptestapplication.screens.WithPermission
 import com.ayub.khosa.googlemaptestapplication.ui.theme.GoogleMapTestApplicationTheme
 
 class MainActivity : ComponentActivity() {
@@ -28,8 +30,19 @@ class MainActivity : ComponentActivity() {
 //                        name = "Android",
 //                        modifier = Modifier.padding(innerPadding)
 //                    )
-                    val viewmodel = MapViewModel()
-                    MapScreen(viewmodel ,modifier = Modifier.padding(innerPadding))
+
+                    WithPermission(
+                        modifier = Modifier.padding(innerPadding),
+
+                        permission_ACCESS_FINE_LOCATION = Manifest.permission.ACCESS_FINE_LOCATION,
+                        permission_ACCESS_COARSE_LOCATION = Manifest.permission.ACCESS_COARSE_LOCATION,
+
+                        ) {
+                        val viewmodel = MapViewModel()
+                        MapScreen(viewmodel, modifier = Modifier.padding(innerPadding))
+
+                    }
+
                 }
             }
         }
