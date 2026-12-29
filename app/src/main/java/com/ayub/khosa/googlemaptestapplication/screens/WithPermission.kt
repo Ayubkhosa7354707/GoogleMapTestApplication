@@ -28,14 +28,14 @@ fun WithPermission(
     }
     if (!permissionGranted_ACCESS_FINE_LOCATION) {
         PermissionRequiredScreen(
-            modifier = modifier,
+            modifier = modifier, permissionname = "ACCESS_FINE_LOCATION",
             permission = permission_ACCESS_FINE_LOCATION
         ) {
             permissionGranted_ACCESS_FINE_LOCATION = true
         }
     } else if (!permissionGranted_ACCESS_COARSE_LOCATION) {
         PermissionRequiredScreen(
-            modifier = modifier,
+            modifier = modifier, permissionname = "ACCESS_COARSE_LOCATION",
             permission = permission_ACCESS_COARSE_LOCATION
         ) {
             permissionGranted_ACCESS_COARSE_LOCATION = true

@@ -1,8 +1,6 @@
 package com.ayub.khosa.googlemaptestapplication.screens
 
 
-
-
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
@@ -15,7 +13,12 @@ import androidx.compose.ui.Modifier
 
 
 @Composable
-fun PermissionRequiredScreen(modifier: Modifier = Modifier, permission: String, onPermissionGranted: () -> Unit) {
+fun PermissionRequiredScreen(
+    modifier: Modifier = Modifier,
+    permissionname: String,
+    permission: String,
+    onPermissionGranted: () -> Unit
+) {
     val launcher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.RequestPermission()
     ) { granted ->
@@ -29,7 +32,7 @@ fun PermissionRequiredScreen(modifier: Modifier = Modifier, permission: String, 
             modifier = modifier.align(Alignment.Center),
             onClick = { launcher.launch(permission) }
         ) {
-            Text("Grant ACCESS "+permission)
+            Text("Grant ACCESS " + permissionname)
         }
     }
 }
